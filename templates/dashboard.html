@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Панель управления - Milk Pro{% endblock %}
+
+{% block content %}
+<div class="fade-in">
+    <h2 class="mb-4">
+        <i class="fas fa-tachometer-alt"></i> Панель управления
+        <small class="text-muted fs-6">Добро пожаловать, {{ current_user.username }}!</small>
+    </h2>
+
+    <div class="row mb-4">
+        <div class="col-md-3 col-sm-6 mb-3">
+            <div class="stat-card text-center">
+                <div class="stat-value">{{ stats.materials_count }}</div>
+                <div class="stat-label">Материалов</div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6 mb-3">
+            <div class="stat-card text-center" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                <div class="stat-value">{{ stats.organizations_count }}</div>
+                <div class="stat-label">Организаций</div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6 mb-3">
+            <div class="stat-card text-center" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                <div class="stat-value">{{ stats.orders_count }}</div>
+                <div class="stat-label">Заказов</div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6 mb-3">
+            <div class="stat-card text-center" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                <div class="stat-value">{{ "{:,.0f}".format(stats.total_revenue) }} ₽</div>
+                <div class="stat-label">Выручка</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-grid">
+        {% for section in sections %}
+        <a href="{{ section.url }}" class="text-decoration-none">
+            <div class="dashboard-card">
+                <div class="dashboard-icon">
+                    <i class="fas fa-{{ section.icon }}" style="color: {{ '#4361ee' if section.color == 'primary' else '#4caf50' if section.color == 'success' else '#2196f3' if section.color == 'info' else '#ff9800' if section.color == 'warning' else '#f44336' if section.color == 'danger' else '#6c757d' }};"></i>
+                </div>
+                <div class="dashboard-title">{{ section.title }}</div>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

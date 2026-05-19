@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Milk Pro - Главная{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 text-center">
+        <div class="card fade-in">
+            <div class="card-body py-5">
+                <i class="fas fa-industry fa-4x text-primary mb-3"></i>
+                <h1 class="display-4 mb-3">Milk Pro</h1>
+                <p class="lead">Система управления производственным предприятием</p>
+                <hr>
+                <p>Добро пожаловать в корпоративную систему управления!</p>
+                {% if not current_user.is_authenticated %}
+                <a href="{{ url_for('main.login') }}" class="btn btn-primary btn-lg">
+                    <i class="fas fa-sign-in-alt"></i> Войти в систему
+                </a>
+                {% else %}
+                <a href="{{ url_for('main.dashboard') }}" class="btn btn-primary btn-lg">
+                    <i class="fas fa-tachometer-alt"></i> Перейти в панель
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
